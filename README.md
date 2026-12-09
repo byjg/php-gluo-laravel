@@ -161,7 +161,7 @@ of an exception.
 ## Requirements
 
 - PHP `>=8.3 <8.7`
-- Laravel `^12.0` or `^13.0`
+- Laravel `^12.0` or `^13.0` (PHP 8.6 needs Laravel 13)
 
 ## Documentation
 

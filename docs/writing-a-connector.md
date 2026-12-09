@@ -19,7 +19,7 @@ extra pieces of metadata:
 ```php
 namespace ByJG\Gluo\Laravel\Cache;
 
-use ByJG\CacheEngine\Psr16\BaseCacheEngine;
+use ByJG\Cache\Psr16\BaseCacheEngine;
 use ByJG\Gluo\Laravel\Connector\Connector;
 use Override;
 
@@ -106,6 +106,7 @@ Add the class to the list in `GluoServiceProvider`:
 ```php
 protected array $connectors = [
     ApiToolsConnector::class,
+    StateMachineConnector::class,
     CacheConnector::class,
 ];
 ```
@@ -114,8 +115,9 @@ Then add its default to `config/gluo.php`, alongside the section it reads:
 
 ```php
 'connectors' => [
-    'openapi' => env('GLUO_CONNECTOR_OPENAPI', 'auto'),
-    'cache'   => env('GLUO_CONNECTOR_CACHE', 'auto'),
+    'openapi'      => env('GLUO_CONNECTOR_OPENAPI', 'auto'),
+    'statemachine' => env('GLUO_CONNECTOR_STATEMACHINE', 'auto'),
+    'cache'        => env('GLUO_CONNECTOR_CACHE', 'auto'),
 ],
 
 'cache' => [

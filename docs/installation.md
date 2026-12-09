@@ -47,7 +47,7 @@ To install a single connector, name it:
 php artisan gluo:install --connector=openapi
 ```
 
-The flag is repeatable (`--connector=openapi --connector=cache`). Naming a connector that is not
+The flag is repeatable (`--connector=openapi --connector=statemachine`). Naming a connector that is not
 active reports it rather than failing silently.
 
 If you prefer the standard Laravel route, the same files are available as publish tags. The
@@ -97,8 +97,9 @@ to diagnose than a clear message at boot.
 
 ### `spec`
 
-Absolute path to the OpenAPI/Swagger specification, **in JSON** (YAML is not supported by
-`byjg/swagger-test`). Swagger 2.0, OpenAPI 3.0.x and OpenAPI 3.1.x all work.
+Absolute path to the OpenAPI/Swagger specification, **in JSON**, or a `.php` file that returns the
+specification as an array (YAML is not supported by `byjg/swagger-test`). Swagger 2.0, OpenAPI 3.0.x
+and OpenAPI 3.1.x all work.
 
 The file is parsed once and shared through the container as `ByJG\ApiTools\Base\Schema`, so
 the middleware and the whole test suite read the same instance:
@@ -113,7 +114,8 @@ naming the setting and the environment variable to fix.
 ### `allow_null_values`
 
 When `true`, properties declared non-nullable may still hold `null`. Keep it `false` to enforce
-the contract strictly.
+the contract strictly. Only Swagger 2.0 specifications read this flag; in OpenAPI 3.x, declare
+`nullable` on the property instead.
 
 The `validation.*` keys are described in [Runtime validation](runtime-validation.md).
 
