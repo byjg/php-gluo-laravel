@@ -1,24 +1,29 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
+## First release
 
-## Breaking Changes
+7.0.0 is the first release of `byjg/gluo-laravel`; it follows the version of the ByJG components it
+connects. It ships:
 
-- None.
+- `GluoServiceProvider`, auto-discovered, which switches each connector on only when its component
+  is installed, and the `php artisan gluo:install` command.
+- The **OpenAPI connector** (`byjg/swagger-test`): contract tests through the Laravel kernel
+  (`LaravelRequester`) and a middleware that validates requests and responses against the
+  specification at runtime.
+- The **state machine connector** (`byjg/statemachine`): machines defined in configuration and built
+  through the container, models with a state (`HasStateMachine`, `StatefulModel`) and the
+  `CanTransitionTo` validation rule (an illegal move is a `422`).
+
+There is no earlier version, so there are no breaking changes.
 
 ## Requirements
 
-- PHP 8.3, 8.4, 8.5 and 8.6 are now supported: `"php": ">=8.3 <8.7"`.
-  The previous `<8.6` upper bound excluded PHP 8.6, since `<8.6` is exclusive.
+- PHP 8.3, 8.4, 8.5 and 8.6: `"php": ">=8.3 <8.7"`. PHP 8.6 needs Laravel 13 (see Continuous
+  Integration below).
 
 ### ByJG dependencies
 
-- `byjg/statemachine` is now `^7.0`.
-- `byjg/swagger-test` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
+- `byjg/statemachine` `^7.0` and `byjg/swagger-test` `^7.0`, both optional (each enables its connector).
 
 ## Toolchain
 
@@ -35,16 +40,11 @@ While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
 - PHPUnit 13 is deliberately **not** used. It requires PHP `>=8.4.1`, breaking the
   8.3 floor.
 
-## Continuous Integration caveat
-
-PHP 8.6 is **excluded from the build matrix**, though the composer constraint allows it.
-`orchestra/testbench` pulls `laravel/framework` → `league/commonmark` → `league/config` →
-`nette/schema`, and `nette/schema` caps at `php 8.1 - 8.5`. The runtime dependencies
-(`illuminate/*`) install on 8.6 without complaint — verified in `byjg/php:8.6-cli` — so
-consumers on 8.6 are unaffected; only the test harness cannot run there yet.
-
 ## Continuous Integration
 
+- The build matrix covers PHP 8.3, 8.4, 8.5 and 8.6, each against Laravel 12 and 13,
+  except PHP 8.6 with Laravel 12: Laravel 12 calls the deprecated `spl_object_hash()` and its
+  `ArraySessionHandler` lacks `create_sid()`, which PHP 8.6 raises as a warning. Laravel 13 fixes both.
 - The Psalm job runs on PHP 8.5.
 
 ## Housekeeping
